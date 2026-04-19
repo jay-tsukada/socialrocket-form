@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialRocket 限定商品応募フォーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-purple: #5B3FF5;
+    --brand-purple-dark: #3E24D4;
+    --brand-purple-light: #8A74FF;
+    --brand-mint: #A8E6CF;
+    --brand-peach: #FFB4A2;
+    --brand-yellow: #FFD93D;
+    --brand-pink: #FF6B9D;
+    --bg-cream: #FFF8F0;
+    --bg-lavender: #F0ECFF;
+    --text-dark: #2B1B5C;
+    --text-medium: #5B4B8A;
+    --white: #FFFFFF;
+    --shadow-brand: 6px 6px 0px #2B1B5C;
+    --shadow-brand-sm: 4px 4px 0px #2B1B5C;
+    --shadow-brand-hover: 8px 8px 0px #2B1B5C;
+    --border-dark: 3px solid #2B1B5C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background: var(--bg-cream);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(91, 63, 245, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255, 107, 157, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(255, 217, 61, 0.06) 0%, transparent 50%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .float-deco {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+  }
+  .float-deco.star1 { top: 5%; left: 3%; animation-delay: 0s; }
+  .float-deco.star2 { top: 15%; right: 5%; animation-delay: 1.5s; }
+  .float-deco.star3 { bottom: 15%; left: 4%; animation-delay: 3s; }
+  .float-deco.star4 { bottom: 8%; right: 3%; animation-delay: 4.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    background: var(--white);
+    border: var(--border-dark);
+    border-radius: 28px;
+    padding: 48px 32px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-brand);
+    position: relative;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 150px; height: 150px;
+    background: var(--brand-yellow);
+    border-radius: 50%;
+    opacity: 0.3;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 180px; height: 180px;
+    background: var(--brand-pink);
+    border-radius: 50%;
+    opacity: 0.2;
+  }
+
+  .logo-wrapper {
+    position: relative; z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .logo-text {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-purple-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+
+  .berry-mascot {
+    width: 64px; height: 64px;
+    flex-shrink: 0;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero h1 {
+    font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    position: relative; z-index: 2;
+    line-height: 1.4;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+
+  .badge-row {
+    display: flex; gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    position: relative; z-index: 2;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-lavender);
+    border: 2px solid var(--brand-purple);
+    color: var(--brand-purple-dark);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  /* Step badges for hero */
+  .step-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--white);
+    border: 2.5px solid var(--text-dark);
+    color: var(--text-dark);
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.78rem;
+    box-shadow: 3px 3px 0px var(--text-dark);
+    white-space: nowrap;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: var(--brand-purple);
+    color: var(--white);
+    border-radius: 50%;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .step-arrow {
+    color: var(--brand-purple);
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 560px) {
+    .step-row {
+      gap: 5px;
+    }
+    .step-badge {
+      font-size: 0.72rem;
+      padding: 5px 10px 5px 5px;
+    }
+    .step-num {
+      width: 18px;
+      height: 18px;
+      font-size: 0.72rem;
+    }
+    .step-arrow {
+      font-size: 0.95rem;
+    }
+  }
+
+  .form-card {
+    background: var(--white);
+    border: var(--border-dark);
+    border-radius: 28px;
+    padding: 40px 32px;
+    box-shadow: var(--shadow-brand);
+    position: relative;
+  }
+
+  .section { margin-bottom: 36px; }
+  .section:last-of-type { margin-bottom: 24px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px dashed var(--bg-lavender);
+  }
+
+  .section-number {
+    width: 40px; height: 40px;
+    background: var(--brand-purple);
+    color: var(--white);
+    border: var(--border-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-brand-sm);
+  }
+
+  .section-number.green { background: #4CAF8E; }
+  .section-number.pink { background: var(--brand-pink); }
+  .section-number.yellow { background: var(--brand-yellow); color: var(--text-dark); }
+  .section-number.orange { background: #FF9F43; }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text-dark);
+  }
+
+  .section-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-medium);
+    font-weight: 500;
+  }
+
+  .field { margin-bottom: 20px; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  label {
+    display: block;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .required {
+    display: inline-block;
+    background: var(--brand-pink);
+    color: var(--white);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  .optional {
+    display: inline-block;
+    background: var(--bg-lavender);
+    color: var(--brand-purple-dark);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2.5px solid var(--text-dark);
+    border-radius: 14px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 1rem;
+    background: var(--white);
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    box-shadow: 3px 3px 0px var(--text-dark);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand-purple);
+    box-shadow: 5px 5px 0px var(--brand-purple);
+    transform: translate(-2px, -2px);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #A89FC4;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3cpath fill='%232B1B5C' d='M10 14l-5-5h10l-5 5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 44px;
+  }
+
+  .hint {
+    font-size: 0.8rem;
+    color: var(--text-medium);
+    margin-top: 6px;
+  }
+
+  /* ========== Product Selection ========== */
+  .product-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: var(--bg-lavender);
+    border: 2.5px dashed var(--brand-purple);
+    border-radius: 14px;
+  }
+
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid var(--bg-lavender);
+    border-top-color: var(--brand-purple);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 12px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 14px;
+    background: var(--bg-lavender);
+    border-radius: 14px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--brand-purple-dark);
+    min-width: 56px;
+  }
+
+  .filter-chip {
+    padding: 6px 12px;
+    background: var(--white);
+    border: 2px solid var(--text-dark);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .filter-chip:hover {
+    background: var(--brand-purple-light);
+    color: var(--white);
+  }
+
+  .filter-chip.active {
+    background: var(--brand-purple);
+    color: var(--white);
+    border-color: var(--text-dark);
+  }
+
+  .filter-chip.empty {
+    opacity: 0.4;
+    background: transparent;
+    border-color: #A89FC4;
+    color: #8A7FB0;
+  }
+
+  .filter-chip.empty:hover {
+    opacity: 0.7;
+    background: var(--bg-lavender);
+    color: var(--text-medium);
+    border-color: var(--text-medium);
+  }
+
+  .filter-chip.empty.active {
+    opacity: 0.8;
+    background: var(--brand-purple-light);
+    color: var(--white);
+    border-color: var(--text-dark);
+  }
+
+  .selection-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--brand-yellow);
+    border: 2.5px solid var(--text-dark);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 3px 3px 0px var(--text-dark);
+  }
+
+  .selection-count {
+    color: var(--text-dark);
+  }
+
+  .selection-count strong {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    color: var(--brand-purple-dark);
+  }
+
+  .seller-group {
+    margin-bottom: 20px;
+  }
+
+  .seller-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--text-dark);
+    color: var(--white);
+    border-radius: 12px 12px 0 0;
+    font-weight: 900;
+    font-size: 0.95rem;
+  }
+
+  .seller-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--brand-yellow);
+    color: var(--text-dark);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+
+  .product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: var(--bg-lavender);
+    border: 2.5px solid var(--text-dark);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .product-card {
+    position: relative;
+    cursor: pointer;
+    display: block;
+  }
+
+  .product-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .product-card-content {
+    padding: 14px 16px;
+    background: var(--white);
+    border: 2.5px solid var(--text-dark);
+    border-radius: 12px;
+    transition: all 0.15s ease;
+    box-shadow: 3px 3px 0px var(--text-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card:hover .product-card-content {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--text-dark);
+  }
+
+  .product-card input:checked + .product-card-content {
+    background: #FAF7FF;
+    border-color: var(--brand-purple);
+    box-shadow: 5px 5px 0px var(--brand-purple);
+    transform: translate(-2px, -2px);
+  }
+
+  .product-card input:checked + .product-card-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--brand-purple);
+  }
+
+  .product-check-indicator {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 26px; height: 26px;
+    background: var(--white);
+    border: 2.5px solid var(--text-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .product-card input:checked + .product-card-content .product-check-indicator {
+    background: var(--brand-purple);
+    border-color: var(--brand-purple);
+  }
+
+  .product-card input:checked + .product-card-content .product-check-indicator::after {
+    content: '';
+    width: 7px; height: 12px;
+    border: solid var(--white);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+
+  .product-name {
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    padding-right: 38px;
+    line-height: 1.3;
+  }
+
+  .product-appeal {
+    font-size: 0.82rem;
+    color: var(--text-medium);
+    margin-bottom: 10px;
+    line-height: 1.5;
+    padding-left: 10px;
+    border-left: 3px solid var(--brand-yellow);
+  }
+
+  .product-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .product-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .product-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    border: 2px solid var(--text-dark);
+    white-space: nowrap;
+  }
+
+  .product-tag.commission {
+    background: var(--brand-yellow);
+    color: var(--text-dark);
+  }
+
+  .product-tag.collab {
+    background: var(--brand-mint);
+    color: #0f5b3a;
+  }
+
+  .product-tag.category {
+    background: var(--bg-lavender);
+    color: var(--brand-purple-dark);
+  }
+
+  .product-tag.upcoming {
+    background: var(--brand-peach);
+    color: #7a2d1a;
+  }
+
+  .product-url-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--brand-purple);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .product-url-link:hover {
+    text-decoration: underline;
+  }
+
+  .product-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-medium);
+    font-size: 0.9rem;
+    background: var(--bg-lavender);
+    border-radius: 12px;
+  }
+
+  /* Search box */
+  .search-box-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border: 2.5px solid var(--text-dark);
+    border-radius: 12px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 0.95rem;
+    background: var(--white);
+    box-shadow: 3px 3px 0px var(--text-dark);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px; height: 20px;
+    color: var(--text-medium);
+    pointer-events: none;
+  }
+
+  /* ========== Radio ========== */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-item {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 2.5px solid var(--text-dark);
+    border-radius: 14px;
+    transition: all 0.15s ease;
+    box-shadow: 3px 3px 0px var(--text-dark);
+  }
+
+  .radio-item input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .radio-dot {
+    width: 22px; height: 22px;
+    border: 2.5px solid var(--text-dark);
+    border-radius: 50%;
+    background: var(--white);
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+
+  .radio-item input:checked ~ .radio-dot { background: var(--brand-purple); }
+
+  .radio-item input:checked ~ .radio-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  .radio-item:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--text-dark);
+  }
+
+  .radio-item input:checked ~ .radio-text { font-weight: 700; }
+
+  .radio-text {
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .address-stack > * + * { margin-top: 12px; }
+
+  .agreement-box {
+    background: var(--bg-lavender);
+    border: 2.5px solid var(--brand-purple);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .agreement-box:hover { background: #E5DEFF; }
+
+  .agreement-check {
+    width: 24px; height: 24px;
+    border: 2.5px solid var(--text-dark);
+    border-radius: 6px;
+    background: var(--white);
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s ease;
+    margin-top: 2px;
+  }
+
+  .agreement-box input { display: none; }
+
+  .agreement-box input:checked ~ .agreement-check { background: var(--brand-purple); }
+
+  .agreement-box input:checked ~ .agreement-check::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 7px;
+    width: 6px; height: 12px;
+    border: solid var(--white);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  .agreement-text {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .agreement-text a {
+    color: var(--brand-purple-dark);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 20px;
+    background: var(--brand-purple);
+    color: var(--white);
+    border: var(--border-dark);
+    border-radius: 20px;
+    font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-brand);
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brand-hover);
+    background: var(--brand-purple-dark);
+  }
+
+  .submit-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--text-dark);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-brand-sm);
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.85rem;
+    color: var(--text-medium);
+  }
+
+  .footer strong { color: var(--brand-purple-dark); }
+
+  /* Notice Box */
+  .notice-box {
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+
+  .agreements-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .agreements-group .agreement-box {
+    margin-bottom: 0;
+  }
+
+  .agreements-group .error-msg {
+    margin-top: -4px;
+    margin-bottom: 8px;
+  }
+
+  .notice-details {
+    background: var(--white);
+    border: 2.5px solid var(--text-dark);
+    border-radius: 20px;
+    box-shadow: var(--shadow-brand-sm);
+    overflow: hidden;
+    transition: all 0.2s ease;
+  }
+
+  .notice-details[open] {
+    box-shadow: var(--shadow-brand);
+  }
+
+  .notice-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    cursor: pointer;
+    font-weight: 900;
+    color: var(--text-dark);
+    font-size: 1rem;
+    list-style: none;
+    user-select: none;
+    background: #FFF4E6;
+    transition: background 0.2s;
+  }
+
+  .notice-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .notice-summary:hover {
+    background: #FFE8C7;
+  }
+
+  .notice-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .notice-title {
+    flex: 1;
+  }
+
+  .notice-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+    color: var(--brand-purple-dark);
+  }
+
+  .notice-details[open] .notice-arrow {
+    transform: rotate(180deg);
+  }
+
+  .notice-content {
+    padding: 20px 22px 24px;
+    border-top: 2.5px solid var(--text-dark);
+    background: var(--white);
+  }
+
+  .notice-item {
+    padding: 16px;
+    background: var(--bg-cream);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    border: 2px solid var(--bg-lavender);
+  }
+
+  .notice-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .notice-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .notice-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--brand-purple);
+    color: var(--white);
+    border-radius: 50%;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    border: 2px solid var(--text-dark);
+  }
+
+  .notice-item-title {
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .notice-item p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-medium);
+    margin: 6px 0 0 0;
+    padding-left: 38px;
+  }
+
+  .notice-item p strong {
+    color: var(--text-dark);
+    font-weight: 900;
+    background: linear-gradient(transparent 60%, rgba(255, 217, 61, 0.5) 60%);
+  }
+
+  .notice-hint {
+    background: var(--bg-lavender);
+    border-radius: 10px;
+    padding: 10px 14px !important;
+    margin-top: 10px !important;
+    margin-left: 38px !important;
+    padding-left: 14px !important;
+    color: var(--brand-purple-dark) !important;
+    font-weight: 700;
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 27, 92, 0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .modal.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-content {
+    background: var(--white);
+    border: var(--border-dark);
+    border-radius: 28px;
+    padding: 48px 32px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-brand);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-content::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 100px; height: 100px;
+    background: var(--brand-yellow);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  .success-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    animation: wiggle 0.8s ease;
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.1); }
+  }
+
+  .modal-content h2 {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    position: relative; z-index: 2;
+  }
+
+  .modal-content p {
+    color: var(--text-medium);
+    margin-bottom: 24px;
+    position: relative; z-index: 2;
+  }
+
+  .modal-btn {
+    padding: 12px 32px;
+    background: var(--brand-purple);
+    color: var(--white);
+    border: var(--border-dark);
+    border-radius: 14px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-brand-sm);
+    transition: all 0.15s ease;
+    position: relative; z-index: 2;
+  }
+
+  .modal-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brand);
+  }
+
+  .error-msg {
+    color: #D63384;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    font-weight: 700;
+    display: none;
+  }
+
+  .error-msg.show { display: block; }
+
+  input.error, textarea.error, select.error {
+    border-color: #D63384;
+    box-shadow: 3px 3px 0px #D63384;
+  }
+</style>
+</head>
+<body>
+
+<svg class="float-deco star1" width="40" height="40" viewBox="0 0 40 40">
+  <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FFD93D" stroke="#2B1B5C" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
+<svg class="float-deco star2" width="32" height="32" viewBox="0 0 40 40">
+  <circle cx="20" cy="20" r="15" fill="#FF6B9D" stroke="#2B1B5C" stroke-width="2.5"/>
+</svg>
+<svg class="float-deco star3" width="36" height="36" viewBox="0 0 40 40">
+  <path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#A8E6CF" stroke="#2B1B5C" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
+<svg class="float-deco star4" width="30" height="30" viewBox="0 0 40 40">
+  <circle cx="20" cy="20" r="15" fill="#5B3FF5" stroke="#2B1B5C" stroke-width="2.5"/>
+</svg>
+
+<div class="container">
+
+  <section class="hero">
+    <div class="logo-wrapper">
+      <svg class="berry-mascot" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 40 8 Q 32 4 28 10 Q 34 14 40 14 Q 46 14 52 10 Q 48 4 40 8 Z" fill="#6BCF7F" stroke="#2B1B5C" stroke-width="2"/>
+        <circle cx="40" cy="44" r="26" fill="#5B3FF5" stroke="#2B1B5C" stroke-width="2.5"/>
+        <circle cx="30" cy="38" r="5" fill="#7A5FF7" opacity="0.6"/>
+        <circle cx="48" cy="36" r="4" fill="#7A5FF7" opacity="0.6"/>
+        <circle cx="52" cy="52" r="5" fill="#7A5FF7" opacity="0.6"/>
+        <circle cx="32" cy="54" r="4" fill="#7A5FF7" opacity="0.6"/>
+        <circle cx="33" cy="42" r="5" fill="white" stroke="#2B1B5C" stroke-width="1.5"/>
+        <circle cx="47" cy="42" r="5" fill="white" stroke="#2B1B5C" stroke-width="1.5"/>
+        <circle cx="34" cy="43" r="2.2" fill="#2B1B5C"/>
+        <circle cx="48" cy="43" r="2.2" fill="#2B1B5C"/>
+        <circle cx="34.8" cy="42" r="0.8" fill="white"/>
+        <circle cx="48.8" cy="42" r="0.8" fill="white"/>
+        <circle cx="26" cy="50" r="2.5" fill="#FF6B9D" opacity="0.7"/>
+        <circle cx="54" cy="50" r="2.5" fill="#FF6B9D" opacity="0.7"/>
+        <path d="M 36 52 Q 40 56 44 52" stroke="#2B1B5C" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">SocialRocket</span>
+    </div>
+    <h1>🚀 限定商品 応募フォーム</h1>
+    <p class="hero-subtitle">
+      SocialRocketは、TikTok Shopクリエイターの「好き」を仕事にするコマースクリエイターMCN。<br>
+      ここだけの話題の商品を無料で試して、紹介して、報酬をゲット✨
+    </p>
+    <div class="step-row">
+      <span class="step-badge"><span class="step-num">1</span>フォーム記入・商品を選ぶ</span>
+      <span class="step-arrow">→</span>
+      <span class="step-badge"><span class="step-num">2</span>応募する</span>
+      <span class="step-arrow">→</span>
+      <span class="step-badge"><span class="step-num">3</span>運営審査</span>
+      <span class="step-arrow">→</span>
+      <span class="step-badge"><span class="step-num">4</span>商品を受け取る</span>
+    </div>
+  </section>
+
+  <form class="form-card" id="applicationForm" novalidate>
+
+    <!-- Section 1: 基本情報 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <div>
+          <div class="section-title">基本情報</div>
+          <div class="section-subtitle">あなたについて教えてください</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="lastName">姓<span class="required">必須</span></label>
+          <input type="text" id="lastName" name="lastName" placeholder="山田" required>
+          <div class="error-msg" data-for="lastName">お名前(姓)をご入力ください</div>
+        </div>
+        <div class="field">
+          <label for="firstName">名<span class="required">必須</span></label>
+          <input type="text" id="firstName" name="firstName" placeholder="花子" required>
+          <div class="error-msg" data-for="firstName">お名前(名)をご入力ください</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">メールアドレス<span class="required">必須</span></label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+        <div class="error-msg" data-for="email">正しいメールアドレスをご入力ください</div>
+      </div>
+
+      <div class="field">
+        <label for="phone">電話番号<span class="required">必須</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="090-1234-5678" required>
+        <div class="error-msg" data-for="phone">電話番号をご入力ください</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="tiktokId">TikTokアカウントID<span class="required">必須</span></label>
+          <input type="text" id="tiktokId" name="tiktokId" placeholder="@your_tiktok" required>
+          <div class="error-msg" data-for="tiktokId">TikTok IDをご入力ください</div>
+        </div>
+        <div class="field">
+          <label for="followers">フォロワー数<span class="optional">任意</span></label>
+          <select id="followers" name="followers">
+            <option value="">選択してください</option>
+            <option value="0-1000">〜1,000人</option>
+            <option value="1000-5000">1,000〜5,000人</option>
+            <option value="5000-10000">5,000〜10,000人</option>
+            <option value="10000-50000">1万〜5万人</option>
+            <option value="50000-100000">5万〜10万人</option>
+            <option value="100000+">10万人以上</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="gmv">平均1ヶ月GMV(流通総額)<span class="optional">任意</span></label>
+        <select id="gmv" name="gmv">
+          <option value="">選択してください</option>
+          <option value="under-100k">10万円未満</option>
+          <option value="100k-500k">10〜50万円</option>
+          <option value="500k-1m">50〜100万円</option>
+          <option value="1m-5m">100〜500万円</option>
+          <option value="over-5m">500万円以上</option>
+          <option value="unknown">わからない / 実績なし</option>
+        </select>
+        <div class="hint">💡 TikTok Shop等でのあなたの過去1ヶ月の平均売上額の目安</div>
+      </div>
+    </div>
+
+    <!-- Section 2: 希望商品 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number pink">2</div>
+        <div>
+          <div class="section-title">🎁 希望商品を選択</div>
+          <div class="section-subtitle">紹介したい商品をお選びください(複数選択可)</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <!-- Search -->
+        <div class="search-box-wrap" id="searchBoxWrap" style="display: none;">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-box" id="productSearch" placeholder="商品名・セラー名で検索...">
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar" id="filterBar" style="display: none;">
+          <div class="filter-row">
+            <span class="filter-label">カテゴリ</span>
+            <div id="categoryChips" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">セラー</span>
+            <div id="sellerChips" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Selection summary -->
+        <div class="selection-summary" id="selectionSummary" style="display: none;">
+          <span class="selection-count">🚀 <strong id="selectedCount">0</strong>件の商品を選択中</span>
+          <button type="button" onclick="clearSelection()" style="background: var(--text-dark); color: white; border: none; padding: 4px 12px; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 0.75rem; cursor: pointer;">選択解除</button>
+        </div>
+
+        <!-- Product list -->
+        <div id="productContainer">
+          <div class="product-loading">
+            <div class="spinner"></div>
+            <div>商品情報を読み込み中...</div>
+          </div>
+        </div>
+
+        <div class="error-msg" data-for="product">少なくとも1つ商品をお選びください</div>
+      </div>
+    </div>
+
+    <!-- Section 3: 配送先住所 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number yellow">3</div>
+        <div>
+          <div class="section-title">配送先住所</div>
+          <div class="section-subtitle">商品をお届けする住所を教えてください</div>
+        </div>
+      </div>
+
+      <div class="address-stack">
+        <div class="field">
+          <label for="zip">郵便番号<span class="required">必須</span></label>
+          <input type="text" id="zip" name="zip" placeholder="123-4567" required style="max-width: 200px;">
+          <div class="error-msg" data-for="zip">郵便番号をご入力ください</div>
+        </div>
+
+        <div class="field">
+          <label for="prefecture">都道府県<span class="required">必須</span></label>
+          <select id="prefecture" name="prefecture" required>
+            <option value="">選択してください</option>
+            <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option>
+            <option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option>
+            <option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option>
+            <option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option>
+            <option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+            <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+            <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
+            <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option>
+            <option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option>
+            <option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
+            <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option>
+            <option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+          </select>
+          <div class="error-msg" data-for="prefecture">都道府県をお選びください</div>
+        </div>
+
+        <div class="field">
+          <label for="city">市区町村・番地<span class="required">必須</span></label>
+          <input type="text" id="city" name="city" placeholder="渋谷区渋谷1-2-3" required>
+          <div class="error-msg" data-for="city">市区町村・番地をご入力ください</div>
+        </div>
+
+        <div class="field">
+          <label for="building">建物名・部屋番号<span class="required">必須</span></label>
+          <input type="text" id="building" name="building" placeholder="○○マンション 101号室" required>
+          <div class="error-msg" data-for="building">建物名・部屋番号をご入力ください</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: 自己PR -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number green">4</div>
+        <div>
+          <div class="section-title">自己PR・意気込み</div>
+          <div class="section-subtitle">あなたの魅力を教えてください!</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="mainGenre">メインの発信ジャンル<span class="required">必須</span></label>
+        <input type="text" id="mainGenre" name="mainGenre" placeholder="例: 美容レビュー、ライフスタイル紹介など" required>
+        <div class="error-msg" data-for="mainGenre">発信ジャンルをご入力ください</div>
+      </div>
+
+      <div class="field">
+        <label for="motivation">意気込み・自己PR<span class="optional">任意</span></label>
+        <textarea id="motivation" name="motivation" placeholder="商品をどのように紹介したいか、これまでの実績、クリエイターとしての強みなど自由にお書きください✨"></textarea>
+        <div class="hint">🚀 あなたらしさを存分にアピールしてください!</div>
+      </div>
+
+      <div class="field">
+        <label>過去のPR商品紹介経験</label>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="experience" value="yes-many">
+            <span class="radio-dot"></span>
+            <span class="radio-text">たくさんある(5件以上)</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="experience" value="yes-few">
+            <span class="radio-dot"></span>
+            <span class="radio-text">少しある(1〜4件)</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="experience" value="no">
+            <span class="radio-dot"></span>
+            <span class="radio-text">これから挑戦したい!</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <details class="notice-details">
+        <summary class="notice-summary">
+          <span class="notice-icon">⚠️</span>
+          <span class="notice-title">ご利用にあたっての注意事項(必ずお読みください)</span>
+          <span class="notice-arrow">▼</span>
+        </summary>
+        <div class="notice-content">
+          <div class="notice-item">
+            <div class="notice-item-header">
+              <span class="notice-number">1</span>
+              <span class="notice-item-title">本シートの内容は外部流出禁止です 🔒</span>
+            </div>
+            <p>掲載内容はTikSeek / SocialRocket提携クリエイター向けの<strong>限定情報</strong>です。</p>
+            <p>シートURL・掲載情報・報酬条件等の<strong>第三者共有、SNS投稿、転載、スクリーンショット共有は禁止</strong>とします。</p>
+            <p>外部共有・情報流出が発覚した場合は、案件紹介停止、コミュニティ利用制限等に加え、悪質な場合は<strong>損害賠償請求その他の法的措置</strong>を検討する場合があります。</p>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-item-header">
+              <span class="notice-number">2</span>
+              <span class="notice-item-title">報酬条件は変動する場合があります 💱</span>
+            </div>
+            <p>成果報酬率や案件条件は、ブランド側・運営側都合により<strong>変更・停止・終了</strong>となる可能性があります。最新条件は都度ご確認ください。</p>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-item-header">
+              <span class="notice-number">3</span>
+              <span class="notice-item-title">掲載=必ず紹介可能、ではありません 📋</span>
+            </div>
+            <p>商品によっては、<strong>審査・申請・在庫状況・アカウント相性</strong>によりご案内できない場合があります。</p>
+            <p>また、オープンコラボ可否や報酬率も案件ごとに異なります。</p>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-item-header">
+              <span class="notice-number">4</span>
+              <span class="notice-item-title">紹介前に必ず商品理解をお願いします 📖</span>
+            </div>
+            <p>商材理解が浅い状態での発信は、<strong>視聴維持率・CVR低下</strong>につながります。</p>
+            <p>紹介前に、<strong>商品特徴・訴求ポイント・想定ターゲット</strong>を確認してください。</p>
+            <p class="notice-hint">💬 難しい場合は、運営メンバーにお気軽にご相談ください!</p>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-item-header">
+              <span class="notice-number">5</span>
+              <span class="notice-item-title">薬機法・景表法・プラットフォーム規約を遵守してください ⚖️</span>
+            </div>
+            <p>特に美容・健康系商材は、<strong>断定表現、誇大表現、効能保証表現</strong>にご注意ください。</p>
+            <p>表現に迷う場合は、事前に運営へご相談ください。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="agreements-group">
+      <label class="agreement-box">
+        <input type="checkbox" id="agreement" required>
+        <span class="agreement-check"></span>
+        <span class="agreement-text">
+          <a href="#" id="termsLink">利用規約</a>および<a href="#" id="privacyLink">プライバシーポリシー</a>に同意します<span class="required">必須</span>
+        </span>
+      </label>
+      <div class="error-msg" data-for="agreement">規約に同意が必要です</div>
+
+      <label class="agreement-box">
+        <input type="checkbox" id="noticeAgreement" required>
+        <span class="agreement-check"></span>
+        <span class="agreement-text">
+          上記の<strong>ご利用にあたっての注意事項</strong>を確認し、同意しました<span class="required">必須</span>
+        </span>
+      </label>
+      <div class="error-msg" data-for="noticeAgreement">注意事項の確認が必要です</div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      🚀 応募を送信する
+    </button>
+
+  </form>
+
+  <div class="footer">
+    お問い合わせ: <strong>SocialRocket運営事務局</strong><br>
+    運営: 株式会社TikSeek
+  </div>
+
+</div>
+
+<!-- Success Modal -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <div class="success-icon">🎉</div>
+    <h2>応募完了しました!</h2>
+    <p>
+      ご応募ありがとうございます!<br>
+      内容を確認の上、担当者より3〜5営業日以内にご連絡させていただきます。
+    </p>
+    <button class="modal-btn" onclick="closeModal()">閉じる</button>
+  </div>
+</div>
+
+<script>
+  // ═════════════════════════════════════════════════
+  // ⚠️ ここにApps ScriptのウェブアプリURLを貼り付けてください
+  // ═════════════════════════════════════════════════
+  const GAS_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+  // ═════════════════════════════════════════════════
+  // 商品データ管理
+  // ═════════════════════════════════════════════════
+  let allProducts = [];
+  let currentCategoryFilter = 'all';
+  let currentSellerFilter = 'all';
+  let searchKeyword = '';
+  let selectedProductIds = new Set();
+
+  // サンプルデータ (GAS未設定時のデモ用)
+  const SAMPLE_PRODUCTS = [
+    { id: 'p_1', status: '公開', stockStatus: '取り扱い中', category: 'ヘアケア・スキンケア', seller: 'Telesa', name: 'Telesa シャントリボディ', appeal: '「究極のタイパ: 1本4役」。髪・顔・体をこれ1本で。美容液級の成分でオールインワンの概念を覆すツヤ。', url: 'https://vt.tiktok.com/ZS9dXD7', price: '¥4,620', openCollab: '11%', commission: '20%' },
+    { id: 'p_2', status: '公開', stockStatus: '取り扱い中', category: 'ヘアケア・スキンケア', seller: 'Telesa', name: 'トラベルセット', appeal: '「旅の荷物を1/4に」。50mlの機内持ち込みサイズ。ジムや旅行でも、ホテルの備え付けを使いたくない層へ。', url: 'https://vt.tiktok.com/ZS9', price: '¥1,900', openCollab: '11%', commission: '20%' },
+    { id: 'p_3', status: '公開', stockStatus: '取り扱い中', category: 'ヘアケア・スキンケア', seller: 'ekam', name: 'エカム アドバンスドセラム美容液', appeal: '「これ1本で肌管理」。韓国で話題のサーモン成分(PDRN)配合。ベタつかないのに驚くほど肌が整う。', url: 'https://vt.tiktok.com/ZS9', price: '¥3,960', openCollab: '30%', commission: '20%' },
+    { id: 'p_4', status: '公開', stockStatus: '取り扱い中', category: 'ヘアケア・スキンケア', seller: 'NIグルーミングおじさん', name: 'NIボディミスト | フルセット', appeal: '「大人のニオイ管理」。ユズ&ジンジャーの洗練された香り。家・職場・外出先、どこでも使える3サイズ。', url: 'https://vt.tiktok.com/ZS985F4', price: '¥6,330', openCollab: '11%', commission: '20%' },
+    { id: 'p_5', status: '公開', stockStatus: '今後取り扱い予定', category: 'ヘアケア・スキンケア', seller: 'BULK HOMME', name: 'バルクオム スキャルプブラシ メンズ シリコン製', appeal: '「指先を超えた爽快感」。頭皮を傷つけない絶妙な硬さ。毛穴汚れをかき出し、自宅でヘッドスパ体験。', url: 'https://vt.tiktok.com/ZS9REG', price: '¥2,200', openCollab: '11%', commission: '20%' }
+  ];
+
+  async function loadProducts() {
+    if (GAS_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+      allProducts = SAMPLE_PRODUCTS;
+      renderProducts();
+      return;
+    }
+
+    try {
+      const response = await fetch(GAS_URL);
+      const data = await response.json();
+
+      if (data.success && Array.isArray(data.products)) {
+        allProducts = data.products;
+        renderProducts();
+      } else {
+        throw new Error(data.error || 'データ取得失敗');
+      }
+    } catch (err) {
+      console.error('商品取得エラー:', err);
+      document.getElementById('productContainer').innerHTML = `
+        <div class="product-empty">
+          ⚠️ 商品情報の読み込みに失敗しました<br>
+          <small>時間をおいて再度お試しください</small>
+        </div>
+      `;
+    }
+  }
+
+  function renderProducts() {
+    const container = document.getElementById('productContainer');
+    const searchBoxWrap = document.getElementById('searchBoxWrap');
+    const filterBar = document.getElementById('filterBar');
+    const summary = document.getElementById('selectionSummary');
+
+    if (allProducts.length === 0) {
+      container.innerHTML = '<div class="product-empty">現在応募可能な商品はありません</div>';
+      return;
+    }
+
+    searchBoxWrap.style.display = 'block';
+    filterBar.style.display = 'flex';
+    summary.style.display = 'flex';
+
+    // カテゴリフィルタ(8カテゴリを固定表示)
+    const FIXED_CATEGORIES = [
+      '美容・コスメ',
+      'ヘアケア・スキンケア',
+      'ファッション',
+      '食品・グルメ',
+      '生活雑貨',
+      '家電・ガジェット',
+      '健康・フィットネス',
+      'ホーム・キッチン用品'
+    ];
+    const categoryChipsEl = document.getElementById('categoryChips');
+    categoryChipsEl.innerHTML = `
+      <button type="button" class="filter-chip ${currentCategoryFilter === 'all' ? 'active' : ''}" data-cat="all">すべて (${allProducts.length})</button>
+      ${FIXED_CATEGORIES.map(cat => {
+        const count = allProducts.filter(p => p.category === cat).length;
+        const isEmpty = count === 0;
+        const activeClass = currentCategoryFilter === cat ? 'active' : '';
+        const emptyClass = isEmpty ? 'empty' : '';
+        return `<button type="button" class="filter-chip ${activeClass} ${emptyClass}" data-cat="${escapeAttr(cat)}">${escapeHtml(cat)} (${count})</button>`;
+      }).join('')}
+    `;
+    categoryChipsEl.querySelectorAll('button[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => setCategoryFilter(btn.dataset.cat));
+    });
+
+    // セラーフィルタ
+    const sellers = [...new Set(allProducts.map(p => p.seller).filter(Boolean))];
+    const sellerChipsEl = document.getElementById('sellerChips');
+    sellerChipsEl.innerHTML = `
+      <button type="button" class="filter-chip ${currentSellerFilter === 'all' ? 'active' : ''}" data-seller="all">すべて</button>
+      ${sellers.map(seller => {
+        const count = allProducts.filter(p => p.seller === seller).length;
+        return `<button type="button" class="filter-chip ${currentSellerFilter === seller ? 'active' : ''}" data-seller="${escapeAttr(seller)}">${escapeHtml(seller)} (${count})</button>`;
+      }).join('')}
+    `;
+    sellerChipsEl.querySelectorAll('button[data-seller]').forEach(btn => {
+      btn.addEventListener('click', () => setSellerFilter(btn.dataset.seller));
+    });
+
+    // フィルタリング
+    let filtered = allProducts;
+    if (currentCategoryFilter !== 'all') {
+      filtered = filtered.filter(p => p.category === currentCategoryFilter);
+    }
+    if (currentSellerFilter !== 'all') {
+      filtered = filtered.filter(p => p.seller === currentSellerFilter);
+    }
+    if (searchKeyword) {
+      const kw = searchKeyword.toLowerCase();
+      filtered = filtered.filter(p =>
+        (p.name || '').toLowerCase().includes(kw) ||
+        (p.seller || '').toLowerCase().includes(kw) ||
+        (p.appeal || '').toLowerCase().includes(kw)
+      );
+    }
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="product-empty">該当する商品がありません</div>';
+      updateSelectedCount();
+      return;
+    }
+
+    // セラーごとにグループ化
+    const grouped = {};
+    filtered.forEach(p => {
+      const key = p.seller || 'その他';
+      if (!grouped[key]) grouped[key] = [];
+      grouped[key].push(p);
+    });
+
+    container.innerHTML = Object.entries(grouped).map(([seller, products]) => `
+      <div class="seller-group">
+        <div class="seller-header">
+          <span>🏢 ${escapeHtml(seller)}</span>
+          <span class="seller-badge">${products.length}商品</span>
+        </div>
+        <div class="product-list">
+          ${products.map(p => `
+            <label class="product-card">
+              <input type="checkbox" name="product" value="${escapeAttr(p.name)}" data-product-id="${escapeAttr(p.id)}" data-seller="${escapeAttr(p.seller || '')}" ${selectedProductIds.has(p.id) ? 'checked' : ''}>
+              <div class="product-card-content">
+                <div class="product-check-indicator"></div>
+                <div class="product-name">${escapeHtml(p.name)}</div>
+                ${p.appeal ? `<div class="product-appeal">${escapeHtml(p.appeal)}</div>` : ''}
+                <div class="product-meta">
+                  ${p.price ? `<span class="product-price">💴 ${escapeHtml(p.price)}</span>` : ''}
+                  ${p.commission ? `<span class="product-tag commission">🚀 SocialRocket経由限定 ${escapeHtml(p.commission)}</span>` : ''}
+                  ${p.openCollab ? `<span class="product-tag collab">🤝 オープンコラボ ${escapeHtml(p.openCollab)}</span>` : ''}
+                  ${p.category ? `<span class="product-tag category">${escapeHtml(p.category)}</span>` : ''}
+                  ${p.stockStatus === '今後取り扱い予定' ? `<span class="product-tag upcoming">⏳ 今後取り扱い予定</span>` : ''}
+                </div>
+                ${p.url ? `<a href="${escapeAttr(p.url)}" target="_blank" rel="noopener" class="product-url-link">🔗 TikTokで商品を見る</a>` : ''}
+              </div>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // チェックボックスのイベントリスナーを設定
+    container.querySelectorAll('input[name="product"]').forEach(checkbox => {
+      checkbox.addEventListener('change', () => handleProductToggle(checkbox));
+    });
+
+    // TikTokリンクのクリックが親のラベルに伝播しないようにする
+    container.querySelectorAll('.product-url-link').forEach(link => {
+      link.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    updateSelectedCount();
+  }
+
+  function setCategoryFilter(cat) {
+    currentCategoryFilter = cat;
+    renderProducts();
+  }
+
+  function setSellerFilter(seller) {
+    currentSellerFilter = seller;
+    renderProducts();
+  }
+
+  function handleProductToggle(checkbox) {
+    const id = checkbox.dataset.productId;
+    if (checkbox.checked) {
+      selectedProductIds.add(id);
+    } else {
+      selectedProductIds.delete(id);
+    }
+    updateSelectedCount();
+    // エラー表示を消す
+    const errorMsg = document.querySelector('.error-msg[data-for="product"]');
+    if (errorMsg) errorMsg.classList.remove('show');
+  }
+
+  function updateSelectedCount() {
+    document.getElementById('selectedCount').textContent = selectedProductIds.size;
+  }
+
+  function clearSelection() {
+    selectedProductIds.clear();
+    document.querySelectorAll('input[name="product"]').forEach(el => el.checked = false);
+    updateSelectedCount();
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str == null ? '' : str);
+    return div.innerHTML;
+  }
+
+  // HTML属性値用の厳密なエスケープ (ダブルクォート・シングルクォート・改行なども)
+  function escapeAttr(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\r?\n/g, ' ');
+  }
+
+  // 検索ボックス
+  document.getElementById('productSearch').addEventListener('input', (e) => {
+    searchKeyword = e.target.value.trim();
+    renderProducts();
+  });
+
+  // ═════════════════════════════════════════════════
+  // フォーム送信処理
+  // ═════════════════════════════════════════════════
+  const form = document.getElementById('applicationForm');
+  const modal = document.getElementById('successModal');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function showError(fieldName, show = true) {
+    const errorEl = document.querySelector(`.error-msg[data-for="${fieldName}"]`);
+    const fieldEl = document.getElementById(fieldName) || document.querySelector(`[name="${fieldName}"]`);
+    if (errorEl) errorEl.classList.toggle('show', show);
+    if (fieldEl && fieldEl.tagName !== 'DIV') fieldEl.classList.toggle('error', show);
+  }
+
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    const clearErr = () => {
+      el.classList.remove('error');
+      const errorMsg = document.querySelector(`.error-msg[data-for="${el.id || el.name}"]`);
+      if (errorMsg) errorMsg.classList.remove('show');
+    };
+    el.addEventListener('input', clearErr);
+    el.addEventListener('change', clearErr);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let isValid = true;
+
+    const requiredFields = ['lastName', 'firstName', 'email', 'phone', 'tiktokId', 'zip', 'prefecture', 'city', 'building', 'mainGenre'];
+    requiredFields.forEach(name => {
+      const el = document.getElementById(name);
+      if (!el.value.trim()) {
+        showError(name, true);
+        isValid = false;
+      }
+    });
+
+    const email = document.getElementById('email');
+    if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+      showError('email', true);
+      isValid = false;
+    }
+
+    const products = document.querySelectorAll('input[name="product"]:checked');
+    if (products.length === 0) {
+      showError('product', true);
+      isValid = false;
+    }
+
+    const agreement = document.getElementById('agreement');
+    if (!agreement.checked) {
+      showError('agreement', true);
+      isValid = false;
+    }
+
+    const noticeAgreement = document.getElementById('noticeAgreement');
+    if (!noticeAgreement.checked) {
+      showError('noticeAgreement', true);
+      isValid = false;
+    }
+
+    if (!isValid) {
+      const firstError = document.querySelector('.error-msg.show, input.error, select.error, textarea.error');
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    // 選択された商品からセラー・カテゴリを抽出
+    const selectedProducts = Array.from(products).map(el => el.value);
+    const selectedSellers = [...new Set(Array.from(products).map(el => el.dataset.seller))];
+    const selectedCategories = [...new Set(
+      Array.from(products).map(el => {
+        const p = allProducts.find(x => x.id === el.dataset.productId);
+        return p ? p.category : '';
+      }).filter(Boolean)
+    )];
+
+    const formData = {
+      lastName: document.getElementById('lastName').value,
+      firstName: document.getElementById('firstName').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      tiktokId: document.getElementById('tiktokId').value,
+      followers: document.getElementById('followers').value,
+      gmv: document.getElementById('gmv').value,
+      categories: selectedCategories,
+      products: selectedProducts,
+      sellers: selectedSellers,
+      zip: document.getElementById('zip').value,
+      prefecture: document.getElementById('prefecture').value,
+      city: document.getElementById('city').value,
+      building: document.getElementById('building').value,
+      mainGenre: document.getElementById('mainGenre').value,
+      motivation: document.getElementById('motivation').value,
+      experience: (document.querySelector('input[name="experience"]:checked') || {}).value || ''
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中...';
+
+    try {
+      if (GAS_URL !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(formData)
+        });
+      } else {
+        await new Promise(r => setTimeout(r, 1000));
+        console.log('デモモード: 送信データ', formData);
+      }
+
+      modal.classList.add('active');
+      form.reset();
+      selectedProductIds.clear();
+      currentCategoryFilter = 'all';
+      currentSellerFilter = 'all';
+      searchKeyword = '';
+      document.getElementById('productSearch').value = '';
+      renderProducts();
+
+    } catch (err) {
+      alert('送信に失敗しました: ' + err.message);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '🚀 応募を送信する';
+    }
+  });
+
+  function closeModal() {
+    modal.classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('zip').addEventListener('input', (e) => {
+    let val = e.target.value.replace(/[^0-9]/g, '');
+    if (val.length > 3) val = val.slice(0, 3) + '-' + val.slice(3, 7);
+    e.target.value = val;
+  });
+
+  document.getElementById('phone').addEventListener('input', (e) => {
+    let val = e.target.value.replace(/[^0-9]/g, '');
+    if (val.length > 3 && val.length <= 7) val = val.slice(0, 3) + '-' + val.slice(3);
+    else if (val.length > 7) val = val.slice(0, 3) + '-' + val.slice(3, 7) + '-' + val.slice(7, 11);
+    e.target.value = val;
+  });
+
+  loadProducts();
+
+  // 利用規約・プライバシーポリシーのダミーリンク
+  ['termsLink', 'privacyLink'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', (e) => e.preventDefault());
+  });
+</script>
+
+</body>
+</html>
